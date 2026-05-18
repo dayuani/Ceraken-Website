@@ -25,51 +25,63 @@ class BoyerMoore
      * Fungsi pencarian String menggunakan algoritma Boyer-Moore (UTF-8 & Case-Insensitive)
      * Mengembalikan true jika pattern ditemukan di dalam text
      */
-    public static function search($text, $pattern)
-    {
-        // 1. Ubah ke lowercase secara aman untuk UTF-8, lalu hilangkan spasi berlebih
-        $text = mb_strtolower(trim($text), 'UTF-8');
-        $pattern = mb_strtolower(trim($pattern), 'UTF-8');
+   public static function search($text, $pattern)
+{
+    // 1. Antisipasi jika data dari ontologi bernilai null atau kosong
+    if (is_null($text) || is_null($pattern)) return false;
 
-        if (empty($pattern)) return true;
-        if (empty($text)) return false;
+    // 2. Ubah ke lowercase, hilangkan spasi di awal/akhir, dan bersihkan spasi ganda/karakter baris baru
+    $text = mb_strtolower(trim($text), 'UTF-8');
+    $text = preg_replace('/\s+/', ' ', $text); // Mengubah newline (\n) atau spasi ganda menjadi satu spasi biasa
+    
+    $pattern = mb_strtolower(trim($pattern), 'UTF-8');
+    $pattern = preg_replace('/\s+/', ' ', $pattern);
 
-        // 2. Pecah string menjadi array karakter UTF-8 (bukan byte)
-        $text_chars = preg_split('//u', $text, -1, PREG_SPLIT_NO_EMPTY);
-        $pattern_chars = preg_split('//u', $pattern, -1, PREG_SPLIT_NO_EMPTY);
+    if (empty($pattern)) return true;
+    if (empty($text)) return false;
 
-        $n = count($text_chars);
-        $m = count($pattern_chars);
+    // 3. Pecah string menjadi array karakter UTF-8 secara presisi menggunakan mb_substr
+    $text_len = mb_strlen($text, 'UTF-8');
+    $pattern_len = mb_strlen($pattern, 'UTF-8');
 
-        if ($n < $m) return false;
+    $text_chars = [];
+    for ($i = 0; $i < $text_len; $i++) {
+        $text_chars[] = mb_substr($text, $i, 1, 'UTF-8');
+    }
 
-        // 3. Buat tabel Bad Character Heuristic
-        $badChar = self::badCharHeuristic($pattern_chars);
-        $s = 0; // Pergeseran (shift)
+    $pattern_chars = [];
+    for ($i = 0; $i < $pattern_len; $i++) {
+        $pattern_chars[] = mb_substr($pattern, $i, 1, 'UTF-8');
+    }
 
-        while ($s <= ($n - $m)) {
-            $j = $m - 1;
+    $n = count($text_chars);
+    $m = count($pattern_chars);
 
-            // Cocokkan pattern dari kanan ke kiri
-            while ($j >= 0 && $pattern_chars[$j] === $text_chars[$s + $j]) {
-                $j--;
-            }
+    if ($n < $m) return false;
 
-            // Jika pattern ditemukan
-            if ($j < 0) {
-                return true; 
-            } else {
-                // Karakter yang tidak cocok di dalam teks
-                $mismatch_char = $text_chars[$s + $j];
-                
-                // Cari posisi karakter tersebut di tabel pergeseran
-                $last_pos = isset($badChar[$mismatch_char]) ? $badChar[$mismatch_char] : -1;
-                
-                // Geser pattern secara aman
-                $s += max(1, $j - $last_pos);
-            }
+    // 4. Buat tabel Bad Character Heuristic
+    $badChar = self::badCharHeuristic($pattern_chars);
+    $s = 0; // Shift (Pergeseran)
+
+    while ($s <= ($n - $m)) {
+        $j = $m - 1;
+
+        // Cocokkan pattern dari kanan ke kiri
+        while ($j >= 0 && $pattern_chars[$j] === $text_chars[$s + $j]) {
+            $j--;
         }
 
-        return false;
+        // Jika pattern ditemukan (j bernilai -1)
+        if ($j < 0) {
+            return true; 
+        } else {
+            $mismatch_char = $text_chars[$s + $j];
+            $last_pos = isset($badChar[$mismatch_char]) ? $badChar[$mismatch_char] : -1;
+            
+            $s += max(1, $j - $last_pos);
+        }
     }
+
+    return false;
+}
 }

@@ -6,6 +6,8 @@ use App\Http\Controllers\CultureController;
 use App\Http\Controllers\BudayaDetailController;
 
 
+
+
 // Halaman depan
 Route::get('/', function () { 
     return view('welcome'); 
@@ -39,6 +41,9 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/kebudayaan/detail/gallery/{gallery_id}', [BudayaDetailController::class, 'destroyGallery'])->name('budaya.gallery.destroy');
 });
 
+// TARUH DI ATAS ROUTE LAIN!
+Route::get('/search', [CultureController::class, 'search'])->name('kebudayaan.search');
+
 // navbar
 Route::get('/tentang', function () {
     return view('about');
@@ -60,8 +65,7 @@ Route::get('/kebudayaan/{category}', [CultureController::class, 'showCategory'])
 Route::get('/kebudayaan/detail/{id}', [CultureController::class, 'showDetail'])->name('budaya.detail');
 // Rute Detail (Akses Publik / semua pengunjung bisa lihat)
 Route::get('/kebudayaan/detail/{id}', [BudayaDetailController::class, 'show'])->name('budaya.detail');
-// 1. Letakkan route pencarian di atas!
-Route::get('/search', [CultureController::class, 'search'])->name('kebudayaan.search');
+
 
 // 2. Route yang menggunakan parameter diletakkan di bawahnya
 Route::get('/kebudayaan/{category}', [CultureController::class, 'showCategory'])->name('kebudayaan.category');

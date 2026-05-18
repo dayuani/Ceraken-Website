@@ -8,6 +8,7 @@ use GuzzleHttp\Client as GuzzleClient;     // Beri alias
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Http;
 
+
 class CultureController extends Controller
 {
     public function sparqlQuery($query)
@@ -270,90 +271,127 @@ public function showDetail($id) {
             'detail' => (!empty($results) && isset($results[0])) ? $results[0] : null
         ]);
 }
+
 public function search(Request $request)
-    {
-       $query = $request->input('query');
+{
+    $rawQuery = $request->input('query');
+    $query = str_replace('_', ' ', $rawQuery);
 
-    // Endpoint Fuseki
-    $fusekiEndpoint = "http://localhost:3030/ceraken/query"; 
+    $filteredResults = collect(); 
+    $allIndividu = collect();
 
-    // Query SPARQL untuk mengambil data INDIVIDU beserta relasinya
+    // 1. Endpoint dipastikan mengarah ke ceraken_db
+    $fusekiEndpoint = "http://localhost:3030/ceraken_db/query"; 
+
+    // 2. Query SPARQL Terbuka untuk menarik seluruh relasi grafik ontologi Anda
     $sparqlQuery = "
-        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        PREFIX : <http://www.semanticweb.org/ceraken#> 
-
-        SELECT ?individu ?nama ?deskripsi ?kategori ?gambar
+        SELECT ?individu ?p ?o
         WHERE {
-            ?individu rdf:type :Kebudayaan .
-            OPTIONAL { ?individu :nama ?nama . }
-            OPTIONAL { ?individu :deskripsi ?deskripsi . }
-            OPTIONAL { ?individu :kategori ?kategori . }
-            OPTIONAL { ?individu :gambar ?gambar . }
+            ?individu ?p ?o .
+            
+            # Memfilter agar metadata internal bawaan OWL/RDF tidak ikut terbaca
+            FILTER (!STRSTARTS(STR(?individu), 'http://www.w3.org/2002/07/owl#'))
+            FILTER (!STRSTARTS(STR(?p), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'))
+            FILTER (!STRSTARTS(STR(?p), 'http://www.w3.org/2000/01/rdf-schema#'))
         }
     ";
 
     try {
+        // Ambil data JSON dari server Fuseki
         $response = Http::asForm()->post($fusekiEndpoint, [
             'query' => $sparqlQuery
         ]);
 
         if ($response->failed()) {
-            return back()->withErrors(['error' => 'Gagal terhubung ke Apache Jena Fuseki.']);
+            dd([
+                'Error' => 'Gagal Terhubung ke Fuseki',
+                'Status' => $response->status(),
+                'Body' => $response->body()
+            ]);
         }
 
         $responseData = $response->json();
         $bindings = $responseData['results']['bindings'] ?? [];
 
-        $allIndividu = collect($bindings)->map(function ($item) {
-            $rawNama = $item['nama']['value'] ?? '';
-            if (empty($rawNama) && isset($item['individu']['value'])) {
-                $uri = $item['individu']['value'];
-                $rawNama = (strpos($uri, '#') !== false) ? substr($uri, strpos($uri, '#') + 1) : basename($uri);
+        // 3. Kelompokkan data berdasarkan URI Individu
+        $groupedData = [];
+        foreach ($bindings as $binding) {
+            $uri = $binding['individu']['value'] ?? '';
+            if (empty($uri)) continue;
+
+            // Jika individu belum ada di array grup, buatkan struktur dasarnya
+            if (!isset($groupedData[$uri])) {
+                $groupedData[$uri] = [
+                    'uri' => $uri,
+                    'nama' => '',
+                    'deskripsi' => 'Tidak ada deskripsi detail untuk warisan budaya ini.',
+                    'kategori' => 'Kebudayaan',
+                    'gambar' => 'img/budaya/ritus/sanghyangaji/sanghyangaji.png'
+                ];
             }
-            $cleanNama = str_replace('_', ' ', $rawNama);
 
-            $rawKategori = $item['kategori']['value'] ?? 'Budaya';
-            $cleanKategori = (strpos($rawKategori, '#') !== false) ? substr($rawKategori, strpos($rawKategori, '#') + 1) : basename($rawKategori);
-            $cleanKategori = str_replace('_', ' ', $cleanKategori);
+            $propertyURI = $binding['p']['value'] ?? '';
+            $propertyValue = $binding['o']['value'] ?? '';
+            
+            // Ekstrak nama lokal properti dari ujung URI (mengantisipasi prefix dinamis/panjang)
+            $propertyName = (strpos($propertyURI, '#') !== false) ? substr($propertyURI, strpos($propertyURI, '#') + 1) : basename($propertyURI);
+            $propertyName = strtolower($propertyName);
 
-            return (object)[
-                'uri' => $item['individu']['value'] ?? '',
-                'nama' => $cleanNama,
-                'deskripsi' => $item['deskripsi']['value'] ?? 'Tidak ada deskripsi detail untuk warisan budaya ini.',
-                'kategori' => $cleanKategori,
-                'gambar' => $item['gambar']['value'] ?? 'img/budaya/ritus/sanghyangaji/sanghyangaji.png'
-            ];
+            // Pemetaan nilai berdasarkan kemiripan nama properti data asli Anda
+            if (strpos($propertyName, 'nama') !== false) {
+                $groupedData[$uri]['nama'] = str_replace('_', ' ', $propertyValue);
+            } elseif (strpos($propertyName, 'deskripsi') !== false) {
+                $groupedData[$uri]['deskripsi'] = $propertyValue;
+            } elseif (strpos($propertyName, 'kategori') !== false) {
+                $cleanKategori = (strpos($propertyValue, '#') !== false) ? substr($propertyValue, strpos($propertyValue, '#') + 1) : basename($propertyValue);
+                $groupedData[$uri]['kategori'] = str_replace('_', ' ', $cleanKategori);
+            } elseif (strpos($propertyName, 'gambar') !== false) {
+                $groupedData[$uri]['gambar'] = $propertyValue;
+            }
+        }
+
+        // 4. Transformasikan hasil grup ke dalam format Object Collection Laravel
+        $allIndividu = collect($groupedData)->map(function ($item) {
+            // Jika field nama kosong, ekstrak nama dari teks paling belakang URI sebagai cadangan
+            if (empty($item['nama'])) {
+                $uriName = (strpos($item['uri'], '#') !== false) ? substr($item['uri'], strpos($item['uri'], '#') + 1) : basename($item['uri']);
+                $item['nama'] = str_replace('_', ' ', $uriName);
+            }
+            return (object)$item;
         });
 
+        // ====================================================================
+        // KODE DD() SUDAH DIMATIKAN AGAR INDIVIDU BISA MENGALIR KE HALAMAN WEB
+        // ====================================================================
+        // dd($allIndividu); 
+
+        // 5. Proses Filter menggunakan algoritma Boyer-Moore
+        if (empty($query)) {
+            $filteredResults = $allIndividu;
+        } else {
+            $filteredResults = $allIndividu->filter(function ($item) use ($query) {
+                return \App\Helpers\BoyerMoore::search($item->nama, $query) || 
+                       \App\Helpers\BoyerMoore::search($item->deskripsi, $query) ||
+                       \App\Helpers\BoyerMoore::search($item->kategori, $query);
+            });
+        }
+
     } catch (\Exception $e) {
-        return back()->withErrors(['error' => 'Koneksi Fuseki bermasalah: ' . $e->getMessage()]);
-    }
-
-    // ==========================================
-    // BARIS DEBUGGING (Hapus setelah masalah selesai)
-    // ==========================================
-    // dd($allIndividu); 
-    // ==========================================
-
-    if (empty($query)) {
-        return view('kebudayaan.search_results', [
-            'results' => $allIndividu,
-            'query' => $query
+        dd([
+            'Pesan Error' => $e->getMessage(),
+            'File' => $e->getFile(),
+            'Line' => $e->getLine()
         ]);
     }
 
-    // Filter menggunakan algoritma Boyer-Moore
-    $filteredResults = $allIndividu->filter(function ($item) use ($query) {
-        return \App\Helpers\BoyerMoore::search($item->nama, $query) || 
-               \App\Helpers\BoyerMoore::search($item->deskripsi, $query) ||
-               \App\Helpers\BoyerMoore::search($item->kategori, $query);
-    });
-
-    return view('kebudayaan.search_results', [
+    // 6. Return ke view tunggal search_result bawaan Anda
+    return view('kebudayaan.search_result', [
         'results' => $filteredResults,
         'query' => $query
     ]);
-    }
+}
+
+
+    
 
 }

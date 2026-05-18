@@ -23,13 +23,18 @@
             "Satya Jaya Budaya: Warisan luhur yang terjaga <br class="hidden md:block"/> dalam bingkai digital masa depan."
         </p>
 
-        <form action="/search" method="GET" class="relative w-full max-w-xl mx-auto group z-20">
-            <input type="text" name="query" placeholder="Cari kebudayaan..." value="{{ request('query') }}"
-                class="w-full pl-6 pr-12 py-4 rounded-full border border-stone-200 outline-none focus:border-[#521A1A] transition-all">
-            <button type="submit" class="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-[#521A1A]">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <form action="{{ url('/search') }}" method="GET" class="relative w-full max-w-xl mx-auto group z-20">
+            <input type="text" 
+                name="query" 
+                placeholder="Cari kebudayaan..." 
+                value="{{ request('query') }}"
+                class="w-full pl-6 pr-24 py-4 rounded-full border border-stone-200 outline-none focus:border-[#521A1A] transition-all shadow-sm">
+            
+            <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 z-30 bg-[#521A1A] text-white hover:bg-[#3d1313] px-4 py-2 rounded-full transition-colors flex items-center gap-1 text-sm font-medium shadow-md">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
+                Cari
             </button>
         </form>
     </div>

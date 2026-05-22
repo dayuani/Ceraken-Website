@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Helpers\BoyerMoore;
 use Illuminate\Http\Request;
 use EasyRdf\Sparql\Client as SparqlClient; // Beri alias
@@ -197,7 +198,7 @@ public function adminShowIndividu($category)
 public function storeIndividu(Request $request, $category)
 {
     $namaIndividu = str_replace(' ', '_', $request->nama);
-    $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/";
+    $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/";
     
     $updateQuery = "
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -220,7 +221,7 @@ public function updateIndividu(Request $request, $category, $uri)
 {
     $oldUri = base64_decode($uri);
     $newName = str_replace(' ', '_', $request->nama);
-    $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/";
+    $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/";
     $newUri = $namespace . $newName;
 
     $updateQuery = "
@@ -255,141 +256,74 @@ public function destroyIndividu($uri)
 // Di dalam CultureController
 
 public function showDetail($id) {
-    // Bersihkan ID (ganti spasi dengan underscore)
+
     $cleanId = str_replace(' ', '_', $id);
-    
-    // Pastikan prefix ":" sesuai dengan base IRI ontologi Anda
+
     $query = "
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX : <http://www.semanticweb.org/dayua/ontologies/2026/1/>
+
         SELECT ?deskripsi ?foto WHERE {
             :{$cleanId} rdfs:comment ?deskripsi .
             OPTIONAL { :{$cleanId} :hasImage ?foto . }
         }
     ";
 
-        return view('detail', [
-            'nama' => $id,
-            'detail' => (!empty($results) && isset($results[0])) ? $results[0] : null
-        ]);
-}
+    $results = $this->sparql->query($query);
 
-public function search(Request $request)
-{
-    $rawQuery = $request->input('query');
-    $query = str_replace('_', ' ', $rawQuery);
-
-    $filteredResults = collect(); 
-    $allIndividu = collect();
-
-    // 1. Endpoint dipastikan mengarah ke ceraken_db
-    $fusekiEndpoint = "http://localhost:3030/ceraken_db/query"; 
-
-    // 2. Query SPARQL Terbuka untuk menarik seluruh relasi grafik ontologi Anda
-    $sparqlQuery = "
-        SELECT ?individu ?p ?o
-        WHERE {
-            ?individu ?p ?o .
-            
-            # Memfilter agar metadata internal bawaan OWL/RDF tidak ikut terbaca
-            FILTER (!STRSTARTS(STR(?individu), 'http://www.w3.org/2002/07/owl#'))
-            FILTER (!STRSTARTS(STR(?p), 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'))
-            FILTER (!STRSTARTS(STR(?p), 'http://www.w3.org/2000/01/rdf-schema#'))
-        }
-    ";
-
-    try {
-        // Ambil data JSON dari server Fuseki
-        $response = Http::asForm()->post($fusekiEndpoint, [
-            'query' => $sparqlQuery
-        ]);
-
-        if ($response->failed()) {
-            dd([
-                'Error' => 'Gagal Terhubung ke Fuseki',
-                'Status' => $response->status(),
-                'Body' => $response->body()
-            ]);
-        }
-
-        $responseData = $response->json();
-        $bindings = $responseData['results']['bindings'] ?? [];
-
-        // 3. Kelompokkan data berdasarkan URI Individu
-        $groupedData = [];
-        foreach ($bindings as $binding) {
-            $uri = $binding['individu']['value'] ?? '';
-            if (empty($uri)) continue;
-
-            // Jika individu belum ada di array grup, buatkan struktur dasarnya
-            if (!isset($groupedData[$uri])) {
-                $groupedData[$uri] = [
-                    'uri' => $uri,
-                    'nama' => '',
-                    'deskripsi' => 'Tidak ada deskripsi detail untuk warisan budaya ini.',
-                    'kategori' => 'Kebudayaan',
-                    'gambar' => 'img/budaya/ritus/sanghyangaji/sanghyangaji.png'
-                ];
-            }
-
-            $propertyURI = $binding['p']['value'] ?? '';
-            $propertyValue = $binding['o']['value'] ?? '';
-            
-            // Ekstrak nama lokal properti dari ujung URI (mengantisipasi prefix dinamis/panjang)
-            $propertyName = (strpos($propertyURI, '#') !== false) ? substr($propertyURI, strpos($propertyURI, '#') + 1) : basename($propertyURI);
-            $propertyName = strtolower($propertyName);
-
-            // Pemetaan nilai berdasarkan kemiripan nama properti data asli Anda
-            if (strpos($propertyName, 'nama') !== false) {
-                $groupedData[$uri]['nama'] = str_replace('_', ' ', $propertyValue);
-            } elseif (strpos($propertyName, 'deskripsi') !== false) {
-                $groupedData[$uri]['deskripsi'] = $propertyValue;
-            } elseif (strpos($propertyName, 'kategori') !== false) {
-                $cleanKategori = (strpos($propertyValue, '#') !== false) ? substr($propertyValue, strpos($propertyValue, '#') + 1) : basename($propertyValue);
-                $groupedData[$uri]['kategori'] = str_replace('_', ' ', $cleanKategori);
-            } elseif (strpos($propertyName, 'gambar') !== false) {
-                $groupedData[$uri]['gambar'] = $propertyValue;
-            }
-        }
-
-        // 4. Transformasikan hasil grup ke dalam format Object Collection Laravel
-        $allIndividu = collect($groupedData)->map(function ($item) {
-            // Jika field nama kosong, ekstrak nama dari teks paling belakang URI sebagai cadangan
-            if (empty($item['nama'])) {
-                $uriName = (strpos($item['uri'], '#') !== false) ? substr($item['uri'], strpos($item['uri'], '#') + 1) : basename($item['uri']);
-                $item['nama'] = str_replace('_', ' ', $uriName);
-            }
-            return (object)$item;
-        });
-
-        // ====================================================================
-        // KODE DD() SUDAH DIMATIKAN AGAR INDIVIDU BISA MENGALIR KE HALAMAN WEB
-        // ====================================================================
-        // dd($allIndividu); 
-
-        // 5. Proses Filter menggunakan algoritma Boyer-Moore
-        if (empty($query)) {
-            $filteredResults = $allIndividu;
-        } else {
-            $filteredResults = $allIndividu->filter(function ($item) use ($query) {
-                return \App\Helpers\BoyerMoore::search($item->nama, $query) || 
-                       \App\Helpers\BoyerMoore::search($item->deskripsi, $query) ||
-                       \App\Helpers\BoyerMoore::search($item->kategori, $query);
-            });
-        }
-
-    } catch (\Exception $e) {
-        dd([
-            'Pesan Error' => $e->getMessage(),
-            'File' => $e->getFile(),
-            'Line' => $e->getLine()
-        ]);
-    }
-
-    // 6. Return ke view tunggal search_result bawaan Anda
-    return view('kebudayaan.search_result', [
-        'results' => $filteredResults,
-        'query' => $query
+    return view('detail', [
+        'nama' => $id,
+        'detail' => (!empty($results) && isset($results[0])) ? $results[0] : null
     ]);
 }
+
+// public function showDetail($id) {
+//     // Bersihkan ID (ganti spasi dengan underscore)
+//     $cleanId = str_replace(' ', '_', $id);
+    
+//     // Pastikan prefix ":" sesuai dengan base IRI ontologi Anda
+//     $query = "
+//         SELECT ?deskripsi ?foto WHERE {
+//             :{$cleanId} rdfs:comment ?deskripsi .
+//             OPTIONAL { :{$cleanId} :hasImage ?foto . }
+//         }
+//     ";
+
+//         return view('detail', [
+//             'nama' => $id,
+//             'detail' => (!empty($results) && isset($results[0])) ? $results[0] : null
+//         ]);
+// }
+
+
+
+public function search(Request $request)
+    {
+        $query = $request->input('query', '');
+
+        try {
+            // Menembak endpoint API Python Flask
+            $response = Http::get('http://localhost:5000/api/search', [
+                'query' => $query
+            ]);
+
+            if ($response->failed()) {
+                return abort(500, 'Gagal mendapatkan data dari Python Ontologi Engine.');
+            }
+
+            // Data yang didapat sudah berupa objek bersih siap pakai
+            $filteredResults = json_decode($response->body());
+
+        } catch (\Exception $e) {
+            return abort(500, 'Koneksi ke Python Engine terputus: ' . $e->getMessage());
+        }
+
+        // Lempar langsung ke view blade hasil pencarian luhur Anda
+        return view('kebudayaan.search_result', [
+            'results' => $filteredResults,
+            'query' => $query
+        ]);
+    }
 
 
     

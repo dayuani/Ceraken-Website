@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use EasyRdf\Sparql\Client;
 
+
 class CultureController extends Controller
 {
     <!-- private $sparql;

@@ -24,39 +24,44 @@
         @endif
 
         @if(count($results) > 0)
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                @foreach($results as $item)
-                    <div class="group block bg-white p-5 rounded-[30px] border border-stone-200/60 shadow-sm transition-all duration-500 hover:shadow-xl hover:border-[#521A1A] hover:-translate-y-1">
-                        
-                        <div class="w-full aspect-[4/3] rounded-2xl bg-stone-100 mb-6 overflow-hidden relative">
-                            <img src="{{ asset($item->gambar) }}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
-                                 alt="{{ $item->nama }}">
-                            
-                            <span class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-[#521A1A] text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                                {{ $item->kategori }}
-                            </span>
-                        </div>
-
-                        <div class="px-2">
-                            <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-[#521A1A] transition-colors leading-snug">
-                                {{ $item->nama }}
-                            </h3>
-                            <p class="text-stone-500 text-sm line-clamp-3 leading-relaxed mb-4">
-                                {{ $item->deskripsi }}
-                            </p>
-                            
-                            @php
-                                $cleanUriName = (strpos($item->uri, '#') !== false) ? substr($item->uri, strpos($item->uri, '#') + 1) : basename($item->uri);
-                            @endphp
-                            <a href="{{ url('/kebudayaan/detail/'.$cleanUriName) }}" 
-                               class="inline-flex items-center text-xs font-bold text-[#521A1A] uppercase tracking-widest hover:underline">
-                                Selengkapnya 
-                                <span class="ml-2 transform group-hover:translate-x-2 transition-transform">→</span>
-                            </a>
-                        </div>
-                    </div>
-                @endforeach
+            <div class="w-full mt-6">
+                <div class="overflow-hidden bg-white border border-stone-200 rounded-2xl shadow-sm w-full">
+                    <table class="w-full text-left border-collapse table-fixed">
+                        <thead>
+                            <tr class="bg-stone-50 border-b border-stone-200">
+                                <th class="w-[80%] p-5 text-sm font-bold uppercase tracking-wider text-stone-600 pl-8">
+                                    Nama Kebudayaan
+                                </th>
+                                <th class="w-[20%] p-5 text-sm font-bold uppercase tracking-wider text-stone-600 text-right pr-8">
+                                    Aksi
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            @foreach($results as $item)
+                                <tr class="hover:bg-stone-50/80 transition-colors duration-200">
+                                    <td class="p-5 text-base font-semibold text-stone-900 pl-8 truncate">
+                                        {{ $item->nama }}
+                                    </td>
+                                    
+                                    <td class="p-5 text-right pr-8">
+                                        @php
+                                            // Ekstraksi nama fragment URI secara dinamis untuk parameter rute detail
+                                            $cleanUriName = (strpos($item->uri, '#') !== false) 
+                                                ? substr($item->uri, strpos($item->uri, '#') + 1) 
+                                                : basename($item->uri);
+                                        @endphp
+                                        <a href="{{ url('/kebudayaan/detail/'.$cleanUriName) }}" 
+                                           class="inline-flex items-center text-sm font-bold text-[#521A1A] hover:text-[#7d2c2c] tracking-wide transition-colors group">
+                                            <span>Selengkapnya</span>
+                                            <span class="transform group-hover:translate-x-1 transition-transform duration-200 ml-1.5">→</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         @else
             <div class="text-center py-20 bg-white rounded-[40px] border border-stone-200/60 shadow-sm">

@@ -195,25 +195,65 @@ public function adminShowIndividu($category)
 }
 
 // 2. Tambah Individu Baru (Create)
+// public function storeIndividu(Request $request, $category)
+// {
+//     $namaIndividu = str_replace(' ', '_', $request->nama);
+//     $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/";
+    
+//     $updateQuery = "
+//         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+//         PREFIX c: <$namespace>
+        
+//         INSERT DATA { 
+//             c:$namaIndividu rdf:type c:$category .
+//             c:$namaIndividu c:namaKebudayaan '{$request->nama}' .
+//         }
+//     ";
+    
+//     $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT'));
+//     $updateClient->update($updateQuery);
+
+//     return redirect()->back()->with('success', 'Individu berhasil ditambahkan!');
+// }
+
 public function storeIndividu(Request $request, $category)
 {
-    $namaIndividu = str_replace(' ', '_', $request->nama);
-    $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/";
+    // 1. Validasi input untuk memastikan kolom nama terisi
+    $request->validate([
+        'nama' => 'required|string|max:255'
+    ]);
+
+    // 2. Mengubah spasi menjadi underscore agar menjadi URI yang valid (Contoh: "Ambu Putih" -> "Ambu_Putih")
+    $namaIndividu = str_replace(' ', '_', trim($request->nama));
     
+    // 3. Namespace menggunakan tanda PAGAR (#) di ujungnya agar sama persis dengan format Fuseki Anda
+    $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#";
+    
+    // 4. Susun Query SPARQL INSERT DATA
     $updateQuery = "
         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
         PREFIX c: <$namespace>
         
         INSERT DATA { 
-            c:$namaIndividu rdf:type c:$category .
-            c:$namaIndividu c:namaKebudayaan '{$request->nama}' .
+            c:{$namaIndividu} rdf:type owl:NamedIndividual .
+            
+            c:{$namaIndividu} rdf:type c:{$category} .
+            
+            c:{$namaIndividu} c:namaKebudayaan '{$request->nama}' .
         }
     ";
     
-    $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT'));
-    $updateClient->update($updateQuery);
+    try {
+        // 5. Eksekusi query menggunakan client SPARQL Update
+        $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT'));
+        $updateClient->update($updateQuery);
 
-    return redirect()->back()->with('success', 'Individu berhasil ditambahkan!');
+        return redirect()->back()->with('success', 'Individu baru berhasil ditambahkan ke Jena Fuseki!');
+    } catch (\Exception $e) {
+        // Menangkap error jika server Fuseki mati atau terjadi kesalahan sintaks query
+        return redirect()->back()->with('error', 'Gagal menyimpan ke Fuseki: ' . $e->getMessage());
+    }
 }
 
 // 3. Update Individu

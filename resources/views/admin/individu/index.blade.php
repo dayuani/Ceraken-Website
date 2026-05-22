@@ -13,14 +13,29 @@
         </div>
 
         {{-- Form Tambah Individu --}}
-        <form action="{{ route('individu.store', $category) }}" method="POST" class="bg-white p-6 rounded-2xl shadow-sm border border-stone-100 mb-8 flex gap-4 items-center">
-            @csrf
-            <input type="text" name="nama" placeholder="Contoh: Tari Kecak..." 
-                   class="flex-1 border border-stone-200 p-3 rounded-xl focus:ring-2 focus:ring-[#521A1A] outline-none" required>
-            <button type="submit" class="bg-[#521A1A] text-white px-6 py-3 rounded-xl font-semibold hover:bg-black transition-all shadow-md">
-                + Tambah Individu
-            </button>
-        </form>
+        <form action="{{ route('individu.store', $category) }}" method="POST" class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200/80 mb-8 flex gap-4 items-center w-full">
+    @csrf
+    
+    <div class="flex-1">
+        <label for="nama_input" class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">
+            Nama Individu Baru (Kategori: {{ $category }})
+        </label>
+        <input 
+            type="text" 
+            id="nama_input"
+            name="nama" 
+            placeholder="Contoh: Tari Kecak, Lawar Ayam, Ambu Putih..." 
+            class="w-full border border-stone-200 p-3 rounded-xl focus:ring-2 focus:ring-[#521A1A] focus:border-[#521A1A] outline-none font-medium text-stone-800 placeholder-stone-400 transition-all" 
+            required
+        >
+    </div>
+    
+    <div class="pt-6">
+        <button type="submit" class="bg-[#521A1A] text-white px-6 py-3.5 rounded-xl font-bold hover:bg-black transition-all shadow-md hover:shadow-lg whitespace-nowrap">
+            + Tambah Individu
+        </button>
+    </div>
+</form>
 
         {{-- Tabel Data Individu --}}
         <div class="bg-white rounded-2xl shadow-sm border border-stone-100 overflow-hidden">

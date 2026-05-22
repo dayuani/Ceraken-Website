@@ -13,7 +13,6 @@ use App\Http\Controllers\BudayaDetailController;
 // Halaman depan
 Route::get('/', function () { 
     return view('welcome'); 
-    
 });
 
 // Login & Logout
@@ -31,7 +30,8 @@ Route::middleware(['auth'])->group(function () {
     
     Route::get('/admin/kategori/{category}/individu', [CultureController::class, 'adminShowIndividu'])->name('admin.individu.index');
     Route::post('/admin/kategori/{category}/individu', [CultureController::class, 'storeIndividu'])->name('individu.store');
-    Route::put('/admin/kategori/{category}/individu/{uri}', [CultureController::class, 'updateIndividu'])->name('individu.update');
+     Route::put('/admin/kategori/{category}/individu/{uri}', [CultureController::class, 'updateIndividu'])->name('individu.update');
+    // Route::put('/admin/kategori/{category}/individu/{uri}', [CultureController::class, 'updateIndividu'])->name('individu.update');
     Route::delete('/admin/individu/{uri}', [CultureController::class, 'destroyIndividu'])->name('individu.destroy');
 
     // Menampilkan halaman form pengeditan
@@ -44,7 +44,7 @@ Route::middleware(['auth'])->group(function () {
     Route::delete('/kebudayaan/detail/gallery/{gallery_id}', [BudayaDetailController::class, 'destroyGallery'])->name('budaya.gallery.destroy');
 });
 
-
+Route::get('/search', [CultureController::class, 'search'])->name('kebudayaan.search');
 
 // navbar
 Route::get('/tentang', function () {
@@ -72,8 +72,4 @@ Route::get('/kebudayaan/detail/{id}', [BudayaDetailController::class, 'show'])->
 // 2. Route yang menggunakan parameter diletakkan di bawahnya
 Route::get('/kebudayaan/{category}', [CultureController::class, 'showCategory'])->name('kebudayaan.category');
 
-// Rute Fitur Pencarian Kebudayaan Ontologi & Boyer-Moore
-Route::get('/search', [CultureController::class, 'search'])->name('culture.search');
 
-// Rute Detail Kebudayaan (Jika diperlukan nanti)
-Route::get('/kebudayaan/detail/{nama}', [BudayaDetailController::class, 'show'])->name('culture.detail');

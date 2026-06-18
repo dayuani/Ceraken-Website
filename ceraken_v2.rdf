@@ -1,0 +1,1308 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/"
+     xml:base="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14">
+        <rdfs:comment>ontology web kebudayaan</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/berasal_dari -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/berasal_dari">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+        <rdfs:comment>kebudayaan berasal dari wilayah</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/diiringi_oleh -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/diiringi_oleh">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+        <rdfs:comment>ritual keagamaan id iringi oleh tembang atau pupuh</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ditampilkan_saat -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ditampilkan_saat">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <rdfs:comment>tari bali di tampilkan saat hari raya besar</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/terdapat_di -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/terdapat_di">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <rdfs:comment>objek wisata terdapat di kabupaten</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/bahan_utama -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/bahan_utama">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Menyimpan bahan utama dari makanan tradisional.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/desc_kab -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/desc_kab">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/deskripsi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/deskripsi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Menjelaskan informasi atau keterangan mengenai objek kebudayaan.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/durasi -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/durasi">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Menyimpan durasi pertunjukan tari dalam menit.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/jumlah_bait -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/jumlah_bait">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment>Menyimpan jumlah bait dalam pupuh.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lokasi_detail -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lokasi_detail">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>Menyimpan alamat atau lokasi detail objek wisata.</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/nama -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/nama">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>menyimpan nama dari kebudayana</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/nama_kabupaten -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/nama_kabupaten">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment>menyimpan nama kabupaten</rdfs:comment>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_dan_bahasa -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_dan_bahasa">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#busana -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#busana">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#kerajinan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#kerajinan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:comment>Bentuk karya sastra dan tembang tradisional Bali yang memiliki aturan metrum dan digunakan dalam pembelajaran maupun upacara adat.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan">
+        <rdfs:comment>Merupakan keseluruhan warisan budaya masyarakat Bali yang mencakup tradisi, seni, ritual, makanan, dan bentuk ekspresi budaya lainnya.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:comment>Merupakan seni tari tradisional yang berasal dari Bali dan memiliki nilai sakral maupun hiburan.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:comment>Kuliner tradisional Bali yang memiliki cita rasa khas dan biasanya disajikan dalam upacara adat maupun kegiatan sehari-hari.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:comment>Kegiatan wisata yang berkaitan dengan daya tarik budaya, alam, dan tradisi Bali yang dikunjungi oleh wisatawan.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/permainan_rakyat -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/permainan_rakyat">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+        <rdfs:comment>Permainan tradisional yang berkembang di masyarakat Bali dan diwariskan secara turun-temurun sebagai bagian dari budaya lokal.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebudayaan"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah">
+        <rdfs:comment>kelas ini meunjukkan wilayah provinsi bali</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Aci_Sanghyang_Grodog -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Aci_Sanghyang_Grodog">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Aji_Janantaka -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Aji_Janantaka">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ambu_Putih -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ambu_Putih">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Angkus_Prana -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Angkus_Prana">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Kepakisan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Kepakisan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Kuta_Waringin -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Kuta_Waringin">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Pinatih -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Pinatih">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Sidemen -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Arya_Sidemen">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Pasek_Dukuh_Sebun -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Babad_Pasek_Dukuh_Sebun">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bangli -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bangli">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bhagawan_Penyarikan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bhagawan_Penyarikan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bibi_Rangda -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bibi_Rangda">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Buleleng -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Buleleng">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bungan_Sandat -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Bungan_Sandat">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Cingkreman -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Cingkreman">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Dadong_Dauh -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Dadong_Dauh">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Denpasar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Denpasar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Basur -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Basur">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Ketut_Bungkling -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Ketut_Bungkling">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Rengganis -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Rengganis">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Tamtam_II -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gaguritan_Tamtam_II">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gebug_Ende -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gebug_Ende">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/permainan_rakyat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gerabah_Banjar_Basang_Tamiang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gerabah_Banjar_Basang_Tamiang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#kerajinan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gianyar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Gianyar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Janger -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Janger">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Jembrana -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Jembrana">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Joged_Nini -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Joged_Nini">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Juru_pencar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Juru_pencar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kamen -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kamen">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#busana"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Karangasem -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Karangasem">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Karya_Pemijilan_Ida_Bhatara_Sakti_Ngerta_Gumi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Karya_Pemijilan_Ida_Bhatara_Sakti_Ngerta_Gumi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kebaya -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kebaya">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#busana"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kerajinan_Genta -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kerajinan_Genta">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#kerajinan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kerajinan_Kain_Tenun_Rangrang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kerajinan_Kain_Tenun_Rangrang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#kerajinan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Klungkung -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Klungkung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Layangan_Tradisional_Bali -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Layangan_Tradisional_Bali">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/permainan_rakyat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Made_Cerik -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Made_Cerik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Made_cenik -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Made_cenik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Majaran-jaranan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Majaran-jaranan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/permainan_rakyat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mapajar_Griya_Gede_Delod_Pasar_Desa_Intaran -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mapajar_Griya_Gede_Delod_Pasar_Desa_Intaran">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mebayang-bayang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mebayang-bayang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Meburu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Meburu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Megandu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Megandu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/permainan_rakyat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Megangsing -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Megangsing">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/permainan_rakyat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mejangeran -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mejangeran">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mengarak_Sokok_Desa_Pegayaman -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Mengarak_Sokok_Desa_Pegayaman">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Meong-Meong -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Meong-Meong">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Nganten_Massal_di_Desa_Pengotan_Kabupaten_Bangli -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Nganten_Massal_di_Desa_Pengotan_Kabupaten_Bangli">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ngusabha_Bukakak -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ngusabha_Bukakak">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ngusak_asik -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ngusak_asik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Nyepi -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Nyepi">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Nyepi_Segara -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Nyepi_Segara">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Perak_Celuk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Perak_Celuk">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#kerajinan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Putri_cening_ayu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Putri_cening_ayu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ratu_anom -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Ratu_anom">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Saput -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Saput">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#busana"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Sekar_Emas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Sekar_Emas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/lagu_tradisional"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Selendang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Selendang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#busana"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Siat_Api -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Siat_Api">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Siat_Sarang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Siat_Sarang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Siat_Yeh -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Siat_Yeh">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tabanan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tabanan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Topot -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Topot">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Amuk_-_Amukan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Amuk_-_Amukan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Kebo_Dongol -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Kebo_Dongol">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Perang_Untek -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Perang_Untek">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#adat_Istiadat"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Siat_Yeh -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tradisi_Siat_Yeh">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tutur_Aji_Saraswati -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tutur_Aji_Saraswati">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tutur_Bhuwana_Mahbah -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tutur_Bhuwana_Mahbah">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tutur_Kamandaka -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tutur_Kamandaka">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Udeng -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Udeng">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#busana"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Upacara_Ngaben -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Upacara_Ngaben">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/ritus"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Cetik -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Cetik">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Dewa -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Dewa">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Kacacar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Kacacar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Sari -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Sari">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Sawah -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Sawah">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Upas -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Usada_Upas">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_bali -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_bali">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_dan_bahasa"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#badung -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#badung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/wilayah"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#bahasa_alus_mider -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#bahasa_alus_mider">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_dan_bahasa"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#bahasa_alus_singgih -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#bahasa_alus_singgih">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_dan_bahasa"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#bahasa_alus_sor -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#bahasa_alus_sor">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#aksara_dan_bahasa"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kerajinan_Gong/Gambelan_di_Desa_Tihingan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Kerajinan_Gong/Gambelan_di_Desa_Tihingan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#kerajinan"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tenung_Tanya_Lara,_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14#Tenung_Tanya_Lara,_3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Manuskrip"/>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Bukit_Campuhan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Bukit_Campuhan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Kertagosa -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Kertagosa">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Pantai_Lovina -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Pantai_Lovina">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Savana_Tianyar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Savana_Tianyar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Taman_Ujung -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Taman_Ujung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Tanah_Lot -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Tanah_Lot">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Tegenungan_Waterfall -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Tegenungan_Waterfall">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Toya_Devasya -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Toya_Devasya">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Trunyan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/Trunyan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/pariwisata"/>
+        <deskripsi></deskripsi>
+        <lokasi_detail></lokasi_detail>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/badung -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/badung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/bangli -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/bangli">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/bebek_betutu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/bebek_betutu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan"/>
+        <bahan_utama></bahan_utama>
+        <deskripsi></deskripsi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/blayag -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/blayag">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan"/>
+        <bahan_utama></bahan_utama>
+        <deskripsi></deskripsi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/buleleng -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/buleleng">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/cendrawasih -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/cendrawasih">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/condong -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/condong">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/denpasar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/denpasar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/entil -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/entil">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan"/>
+        <bahan_utama></bahan_utama>
+        <deskripsi></deskripsi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/gianyar -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/gianyar">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/gopala -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/gopala">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/jembrana -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/jembrana">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/karangasem -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/karangasem">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebyar_duduk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kebyar_duduk">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/klungkung -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/klungkung">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kupu-kupu -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kupu-kupu">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/laklak -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/laklak">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan"/>
+        <bahan_utama></bahan_utama>
+        <deskripsi></deskripsi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/margapati -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/margapati">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/panji_semirang -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/panji_semirang">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/puspanjali -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/puspanjali">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tari_bali"/>
+        <deskripsi></deskripsi>
+        <durasi></durasi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/serombotan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/serombotan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/makanan"/>
+        <bahan_utama></bahan_utama>
+        <deskripsi></deskripsi>
+        <nama></nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tabanan -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/tabanan">
+        <rdf:type rdf:resource="http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/kabupaten"/>
+        <desc_kab></desc_kab>
+        <nama_kabupaten></nama_kabupaten>
+    </owl:NamedIndividual>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

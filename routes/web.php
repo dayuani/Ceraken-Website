@@ -15,10 +15,13 @@ Route::get('/', function () {
     return view('welcome'); 
 });
 
-// Login & Logout
+/// Login & Logout
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout']);
+
+//Rute untuk memproses Logout
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
 
 // Dashboard Admin (Hanya bisa diakses jika sudah login)
 Route::middleware(['auth'])->group(function () {
@@ -43,6 +46,8 @@ Route::middleware(['auth'])->group(function () {
     // Memproses penghapusan foto di dalam galeri
     Route::delete('/kebudayaan/detail/gallery/{gallery_id}', [BudayaDetailController::class, 'destroyGallery'])->name('budaya.gallery.destroy');
 });
+// logout
+
 
 Route::get('/search', [CultureController::class, 'search'])->name('kebudayaan.search');
 

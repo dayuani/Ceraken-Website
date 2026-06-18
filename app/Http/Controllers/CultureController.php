@@ -144,28 +144,70 @@ public function destroyKategori($uri)
 
     return redirect()->back()->with('success', 'Kategori berhasil dihapus!');
 }
-// 4. Hapus Kategori (Delete)
+// 4. update Kategori
     public function updateKategori(Request $request, $uri)
 {
+    $request->validate([
+        'nama' => 'required|string|max:255'
+    ]);
+
+    // 1. Decode URI lama dari parameter rute Laravel
     $oldUri = base64_decode($uri);
-    $newName = str_replace(' ', '_', $request->nama);
     
+    // 2. Bersihkan input text dari form modal
+    $inputName = trim($request->nama);
+    $newName = str_replace(' ', '_', $inputName);
     
-    $namespace = substr($oldUri, 0, strpos($oldUri, '#') + 1 ?: strrpos($oldUri, '/') + 1);
+    // Pembersih sisa huruf 'H' jika terdeteksi sisa data lama (seperti HNews)
+    if (strpos($newName, 'Hh') === 0) {
+        $newName = substr($newName, 2);
+    } elseif (strpos($newName, 'H') === 0 && strtolower($inputName[0]) !== 'h') {
+        $newName = substr($newName, 1);
+    }
+    
+    // Pastikan format huruf pertama tetap kapital (CamelCase)
+    $newName = ucfirst($newName);
+
+    // 3. Ekstrak Namespace dengan aman khusus untuk URI berbasis Slash (Tanpa Pagar)
+    if (strpos($oldUri, '#') !== false) {
+        $namespace = substr($oldUri, 0, strpos($oldUri, '#') + 1);
+    } else {
+        // Mengambil semua string dari depan sampai batas slash sebelum nama class terakhir
+        $namespace = substr($oldUri, 0, strrpos($oldUri, '/') + 1);
+    }
+    
     $newUri = $namespace . $newName;
 
-    // Query SPARQL
+    // Jika user tidak mengubah nama, batalkan pengiriman ke Fuseki
+    if ($oldUri === $newUri) {
+        return redirect()->back()->with('info', 'Tidak ada perubahan nama.');
+    }
+
+    // 4. Query SPARQL Fleksibel: Hapus semua triple yang subjek atau objeknya adalah URI lama,
+    // lalu masukkan kembali dengan identitas URI yang baru.
     $updateQuery = "
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-        DELETE { <$oldUri> rdfs:subClassOf ?parent . }
-        INSERT { <$newUri> rdfs:subClassOf ?parent . }
-        WHERE  { <$oldUri> rdfs:subClassOf ?parent . }
+        
+        DELETE { 
+            <$oldUri> ?p ?o . 
+            ?s ?p2 <$oldUri> .
+        }
+        INSERT { 
+            <$newUri> ?p ?o .
+            ?s ?p2 <$newUri> .
+        }
+        WHERE {
+            { <$oldUri> ?p ?o . }
+            UNION
+            { ?s ?p2 <$oldUri> . }
+        }
     ";
 
     try {
         $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT', 'http://localhost:3030/ceraken_db/update'));
         $updateClient->update($updateQuery);
-        return redirect()->back()->with('success', 'Kategori berhasil diperbarui!');
+        
+        return redirect()->back()->with('success', 'Kategori berhasil diperbarui di ontologi!');
     } catch (\Exception $e) {
         return redirect()->back()->with('error', 'Gagal memperbarui: ' . $e->getMessage());
     }
@@ -194,27 +236,7 @@ public function adminShowIndividu($category)
     ]);
 }
 
-// 2. Tambah Individu Baru (Create)
-// public function storeIndividu(Request $request, $category)
-// {
-//     $namaIndividu = str_replace(' ', '_', $request->nama);
-//     $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/";
-    
-//     $updateQuery = "
-//         PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-//         PREFIX c: <$namespace>
-        
-//         INSERT DATA { 
-//             c:$namaIndividu rdf:type c:$category .
-//             c:$namaIndividu c:namaKebudayaan '{$request->nama}' .
-//         }
-//     ";
-    
-//     $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT'));
-//     $updateClient->update($updateQuery);
 
-//     return redirect()->back()->with('success', 'Individu berhasil ditambahkan!');
-// }
 
 public function storeIndividu(Request $request, $category)
 {

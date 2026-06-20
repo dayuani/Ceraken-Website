@@ -50,9 +50,18 @@
                     @foreach($individuals as $row)
                         @php
                             $uri = (string)$row->individu;
-                            $name = $row->nama ?? basename($uri);
 
-                            // Mengambil ID murni secara aman untuk rute edit detail (Cendrawasih, Aji_Sanghyang_Grodog, dll.)
+                            // 1. Ambil nama murni dengan membuang path URL/Namespace awal
+                            $rawName = basename($uri);
+
+                            // 2. Jika masih mengandung tanda pagar (#), bersihkan bagian kirinya (untitled-ontology-14#)
+                            if (str_contains($rawName, '#')) {
+                                $name = explode('#', $rawName)[1] ?? $rawName;
+                            } else {
+                                $name = $rawName;
+                            }
+
+                            // 3. Ambil ID murni secara aman untuk parameter rute edit detail
                             if (str_contains($uri, '#')) {
                                 $idValue = explode('#', $uri)[1] ?? $uri;
                             } else {
@@ -61,16 +70,17 @@
                         @endphp
                         <tr class="hover:bg-stone-50 transition-colors group">
                             <td class="p-5 font-semibold text-stone-800">
+                                {{-- Menampilkan nama bersih tanpa underscore dan tanpa path ontologi lama --}}
                                 {{ str_replace('_', ' ', $name) }}
                             </td>
                             <td class="p-5 flex justify-center items-center gap-3">
                                 
-                                {{-- BUTTON BARU: Edit Deskripsi & Galeri (Hanya muncul jika Admin SUDAH LOGIN) --}}
+                                {{-- BUTTON: Edit Deskripsi & Galeri --}}
                                 @auth
                                     @if(!empty($idValue))
                                         <a href="{{ route('budaya.detail.edit', $idValue) }}" 
-                                           class="px-4 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold transition-all shadow-sm flex items-center gap-1">
-                                            ✏️ Edit Deskripsi & Galeri
+                                        class="px-4 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold transition-all shadow-sm flex items-center gap-1">
+                                        ✏️ Edit Deskripsi & Galeri
                                         </a>
                                     @endif
                                 @endauth
@@ -96,8 +106,8 @@
                 </tbody>
             </table>
         </div>
-    </div>
-</div>
+            </div>
+        </div>
 
 {{-- Modal Box Edit Nama --}}
 <div id="editModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50">

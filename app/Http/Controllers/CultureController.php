@@ -281,22 +281,56 @@ public function storeIndividu(Request $request, $category)
 // 3. Update Individu
 public function updateIndividu(Request $request, $category, $uri)
 {
-    $oldUri = base64_decode($uri);
+     $request->validate([
+        'nama' => 'required|string|max:255'
+    ]);
+    $decodedParam = urldecode($uri);
+    $oldUri =  base64_decode($decodedParam);
+
+    if (!$oldUri) {
+        return redirect()->back()->with('error', 'Gagal memproses ID entitas individu.');
+    }
+    $inputName = trim($request->nama);
     $newName = str_replace(' ', '_', $request->nama);
     $namespace = "http://www.semanticweb.org/dayua/ontologies/2026/1/untitled-ontology-14/";
     $newUri = $namespace . $newName;
 
+    // Bersihkan nama kategori dari sisa decode URL jika ada
+    $categoryClean = (base64_decode($category) !== false) ? basename(base64_decode($category)) : basename($category);
+
+    // Jika tidak ada perubahan nama, jangan tembak query ke Fuseki
+    if ($oldUri === $newUri) {
+        return redirect()->back()->with('info', 'Tidak ada perubahan nama.');
+    }
+
     $updateQuery = "
-        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-        PREFIX c: <$namespace>
+        PREFIX rdfs: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
         
-        DELETE { <$oldUri> ?p ?o . }
-        INSERT { 
-            <$newUri> rdf:type c:$category .
-            <$newUri> c:namaKebudayaan '{$request->nama}' .
+        DELETE { 
+            <$oldUri> ?p ?o . 
+            ?s ?p2 <$oldUri> .
         }
-        WHERE { <$oldUri> ?p ?o . }
+        INSERT { 
+            <$newUri> ?p ?o .
+            ?s ?p2 <$newUri> .
+        }
+        WHERE {
+            { <$oldUri> ?p ?o . }
+            UNION
+            { ?s ?p2 <$oldUri> . }
+        }
     ";
+
+    //     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+    //     PREFIX c: <$namespace>
+        
+    //     DELETE { <$oldUri> ?p ?o . }
+    //     INSERT { 
+    //         <$newUri> rdf:type c:$category .
+    //         <$newUri> c:namaKebudayaan '{$request->nama}' .
+    //     }
+    //     WHERE { <$oldUri> ?p ?o . }
+    // ";
 
     $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT'));
     $updateClient->update($updateQuery);

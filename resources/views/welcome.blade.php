@@ -2,35 +2,46 @@
 
 @section('content')
 <section class="relative h-screen flex flex-col items-center justify-center px-6 overflow-hidden bg-stone-50">
-    <div class="absolute inset-0 z-0 opacity-[0.03]" 
+    
+    {{-- 1. Gambar Hero sebagai Latar Belakang Utama dengan Opacity Lembut --}}
+    <div class="absolute inset-0 z-0 pointer-events-none mix-blend-multiply opacity-20">
+        <img src="{{ asset('img/hero-img/hero.png') }}" 
+             alt="Pura Ulun Danu Beratan" 
+             class="w-full h-full object-cover md:object-contain object-center scale-105 transform transition-transform duration-1000">
+    </div>
+
+    {{-- 2. Efek Overlay Pola Titik (Dot Matrix) Bawaan --}}
+    <div class="absolute inset-0 z-0 opacity-[0.03] pointer-events-none" 
          style="background-image: radial-gradient(#521A1A 1px, transparent 1px); background-size: 30px 30px;">
     </div>
     
+    {{-- 3. Efek Gradasi / Blur Glow --}}
     <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#521A1A]/5 rounded-full blur-3xl z-0 pointer-events-none"></div>
     <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#521A1A]/5 rounded-full blur-3xl z-0 pointer-events-none"></div>
     
-    <div class="relative z-10 w-full max-w-4xl text-center">
+    {{-- 4. Konten Utama (Teks & Form Pencarian) --}}
+    <div class="relative z-10 w-full max-w-4xl text-center backdrop-blur-[2px] py-8 rounded-3xl">
         <div class="inline-block px-4 py-1.5 mb-6 bg-[#521A1A]/10 text-[#521A1A] rounded-full text-xs font-bold uppercase tracking-[0.3em]">
             Digital Heritage Archive
         </div>
 
-        <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 tracking-tight leading-tight">
+        <h1 class="text-5xl md:text-7xl font-bold text-gray-900 mb-6 tracking-tight leading-tight dropped-shadow-sm">
             Arsip Digital <br/>
             <span class="text-[#521A1A]">Kebudayaan Bali</span>
         </h1>
         
-        <p class="text-base md:text-lg text-stone-600 mb-12 italic font-light max-w-2xl mx-auto tracking-wide leading-relaxed">
+        <p class="text-base md:text-lg text-stone-700 mb-12 italic font-medium max-w-2xl mx-auto tracking-wide leading-relaxed">
             "Satya Jaya Budaya: Warisan luhur yang terjaga <br class="hidden md:block"/> dalam bingkai digital masa depan."
         </p>
 
-        <form action="{{ url('/search') }}" method="GET" class="relative w-full max-w-xl mx-auto group z-20">
+        <form action="{{ url('/search') }}" method="GET" class="relative w-full max-w-xl mx-auto group z-20 shadow-xl rounded-full">
             <input type="text" 
                 name="query" 
                 placeholder="Cari kebudayaan..." 
                 value="{{ request('query') }}"
-                class="w-full pl-6 pr-24 py-4 rounded-full border border-stone-200 outline-none focus:border-[#521A1A] transition-all shadow-sm">
+                class="w-full pl-6 pr-24 py-4 rounded-full border border-stone-200 outline-none focus:border-[#521A1A] focus:ring-4 focus:ring-[#521A1A]/5 transition-all font-medium text-stone-800 placeholder-stone-400">
             
-            <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 z-30 bg-[#521A1A] text-white hover:bg-[#3d1313] px-4 py-2 rounded-full transition-colors flex items-center gap-1 text-sm font-medium shadow-md">
+            <button type="submit" class="absolute right-3 top-1/2 -translate-y-1/2 z-30 bg-[#521A1A] text-white hover:bg-[#3d1313] px-5 py-2.5 rounded-full transition-all flex items-center gap-1 text-sm font-semibold shadow-md active:scale-95">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
@@ -43,10 +54,13 @@
 <section id="kategori" class="py-24 bg-stone-50 border-t border-gray-100">
     <div class="max-w-7xl mx-auto px-6">
         <div class="text-center mb-16">
-            <h2 class="text-4xl font-bold text-gray-900 mb-4 uppercase tracking-[0.2em]">
+            <span class="text-xs font-bold text-[#521A1A] uppercase tracking-[0.3em] block mb-4">
+                Eksplorasi Budaya
+            </span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-gray-950 uppercase tracking-[0.15em] mb-6 leading-tight">
                 Kategori Kebudayaan
             </h2>
-            <div class="w-24 h-1.5 bg-[#521A1A] mx-auto rounded-full"></div>
+            <div class="w-16 h-1 bg-[#521A1A] mx-auto rounded-full"></div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-10 mb-16">
@@ -80,46 +94,66 @@
     </div>
 </section>
 
+
 <section id="pelestarian" class="py-24 bg-white relative overflow-hidden">
+    {{-- Decorative Background Glow --}}
     <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#521A1A]/5 rounded-full blur-3xl"></div>
 
-    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+    <div class="max-w-6xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
         
-        <div class="relative group">
-            <div class="absolute inset-0 bg-[#521A1A] rounded-[2rem] rotate-3 transition-transform group-hover:rotate-6"></div>
-            <img src="{{ asset('img/budaya/sanghyangaji.png') }}" 
-                 class="relative z-10 w-full aspect-[4/5] object-cover rounded-[2rem] shadow-2xl" 
-                 alt="Pelestarian Budaya">
+        {{-- Image Canvas Area --}}
+        <div class="relative group p-4">
+            {{-- Aesthetic Background Accent Frame --}}
+            <div class="absolute inset-0 bg-[#521A1A] rounded-[32px] rotate-3 transition-transform duration-500 group-hover:rotate-6"></div>
+            
+            {{-- Main Culture Image --}}
+            <img src="{{ asset('img/budaya/ngaben.png') }}" 
+                 class="relative z-10 w-full aspect-[4/5] object-cover rounded-[32px] shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]" 
+                 alt="Pelestarian Budaya Ngaben Bali">
         </div>
 
+        {{-- Content Area --}}
         <div class="space-y-8">
-            <div class="inline-block px-4 py-1 bg-[#521A1A]/10 text-[#521A1A] font-bold text-xs uppercase tracking-[0.2em] rounded-full">
+            <div class="inline-block px-4 py-2 bg-[#521A1A]/10 text-[#521A1A] font-bold text-xs uppercase tracking-[0.25em] rounded-full">
                 Mengapa Harus Melestarikan?
             </div>
             
-            <h2 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight tracking-tight">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-extrabold text-gray-950 leading-tight tracking-wide uppercase">
                 Menjaga Jati Diri <br/>
                 <span class="text-[#521A1A]">Warisan Leluhur</span>
             </h2>
             
-            <p class="text-lg text-stone-600 leading-relaxed italic">
+            <p class="text-base md:text-lg text-stone-600 leading-relaxed italic border-l-4 border-[#521A1A]/30 pl-4">
                 "Budaya bukan sekadar tradisi masa lalu, melainkan nafas yang membentuk identitas bangsa di masa depan. Menjaga warisan budaya adalah bentuk kecintaan tertinggi kepada akar kita sendiri."
             </p>
 
+            {{-- Checklist Features --}}
             <ul class="space-y-4">
-                @foreach(['Memperkuat Identitas Bangsa', 'Nilai Luhur dalam Kehidupan Modern', 'Warisan untuk Generasi Mendatang'] as $poin)
-                <li class="flex items-center text-stone-800 font-medium">
-                    <span class="mr-4 text-[#521A1A]">✔</span> {{ $poin }}
+                @foreach([
+                    'Memperkuat Identitas Bangsa', 
+                    'Nilai Luhur dalam Kehidupan Modern', 
+                    'Warisan untuk Generasi Mendatang'
+                ] as $poin)
+                <li class="flex items-center text-sm md:text-base text-stone-800 font-semibold tracking-wide">
+                    <span class="flex items-center justify-center w-6 h-6 mr-4 text-xs text-white bg-[#521A1A] rounded-full shadow-md shadow-[#521A1A]/20">
+                        ✓
+                    </span> 
+                    {{ $poin }}
                 </li>
                 @endforeach
             </ul>
 
+            {{-- Link Action --}}
             <div class="pt-4">
-                <a href="/tentang" class="inline-flex items-center text-[#521A1A] font-bold hover:gap-4 transition-all duration-300">
-                    Pelajari lebih lanjut tentang misi kami →
+                <a href="/tentang" class="inline-flex items-center text-xs font-bold text-[#521A1A] uppercase tracking-widest group">
+                    <span class="relative pb-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#521A1A] group-hover:after:w-full after:transition-all after:duration-300">
+                        Pelajari Misi Kami Selengkapnya
+                    </span>
+                    <span class="ml-2 transform group-hover:translate-x-2 transition-transform duration-300">→</span>
                 </a>
             </div>
         </div>
+        
     </div>
 </section>
 

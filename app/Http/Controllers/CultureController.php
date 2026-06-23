@@ -321,16 +321,7 @@ public function updateIndividu(Request $request, $category, $uri)
         }
     ";
 
-    //     PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
-    //     PREFIX c: <$namespace>
-        
-    //     DELETE { <$oldUri> ?p ?o . }
-    //     INSERT { 
-    //         <$newUri> rdf:type c:$category .
-    //         <$newUri> c:namaKebudayaan '{$request->nama}' .
-    //     }
-    //     WHERE { <$oldUri> ?p ?o . }
-    // ";
+    
 
     $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT'));
     $updateClient->update($updateQuery);
@@ -373,23 +364,7 @@ public function showDetail($id) {
     ]);
 }
 
-// public function showDetail($id) {
-//     // Bersihkan ID (ganti spasi dengan underscore)
-//     $cleanId = str_replace(' ', '_', $id);
-    
-//     // Pastikan prefix ":" sesuai dengan base IRI ontologi Anda
-//     $query = "
-//         SELECT ?deskripsi ?foto WHERE {
-//             :{$cleanId} rdfs:comment ?deskripsi .
-//             OPTIONAL { :{$cleanId} :hasImage ?foto . }
-//         }
-//     ";
 
-//         return view('detail', [
-//             'nama' => $id,
-//             'detail' => (!empty($results) && isset($results[0])) ? $results[0] : null
-//         ]);
-// }
 
 
 

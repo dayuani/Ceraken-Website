@@ -13,19 +13,25 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($categories as $row)
                 @php
-                    // Logika pembersihan nama yang ringkas
+                    // Logika pembersihan nama URI ontologi
                     $uri = $row->kategori;
                     $rawName = (strpos($uri, '#') !== false) ? substr($uri, strpos($uri, '#') + 1) : basename($uri);
                     $displayName = ucwords(str_replace('_', ' ', $rawName));
                     
-                    // Fallback gambar jika properti gambar di kategori tidak ada/kosong
-                    $gambarKategori = isset($row->gambar) ? $row->gambar : 'img/budaya/ritus/sanghyangaji/sanghyangaji.png';
+                    // PERBAIKAN: Sesuaikan dengan nama properti dari Fuseki (gambarKategori) dan kunci ke folder img/kategori/
+                    $gambarKategori = 'img/kategori/default.png'; // Fallback awal
+                    
+                    if (isset($row->gambarKategori) && !empty($row->gambarKategori)) {
+                        // Mengambil hanya nama file (misal: "178221717...png") untuk menghindari duplikasi path folder
+                        $namaFileSaja = basename((string)$row->gambarKategori);
+                        $gambarKategori = 'img/kategori/' . $namaFileSaja;
+                    }
                 @endphp
                 
-                <a href="{{ url('/kebudayaan/'.$rawName) }}" 
-                   class="group block bg-white p-6 rounded-[30px] border border-gray-200 shadow-sm transition-all duration-500 hover:shadow-2xl hover:border-[#521A1A] hover:-translate-y-2">
+                <a href="{{ url('/kebudayaan/'.$rawName) }}" class="group block bg-white p-6 rounded-[30px] border border-gray-200 shadow-sm transition-all duration-500 hover:shadow-2xl hover:border-[#521A1A] hover:-translate-y-2">
                     
-                    <div class="w-full aspect-[4/3] rounded-2xl bg-stone-100 mb-6 overflow-hidden relative">
+                    <div class="w-full aspect-[4/3] rounded-2xl bg-stone-100 mb-6 overflow-hidden relative border border-stone-200/60">
+                        {{-- Menampilkan gambar kategori dari public/img/kategori/ --}}
                         <img src="{{ asset($gambarKategori) }}" 
                              class="w-full h-full object-cover group-hover:scale-105 transition duration-500" 
                              alt="{{ $displayName }}">

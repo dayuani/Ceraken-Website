@@ -51,7 +51,7 @@
     </div>
 </section>
 
-<section id="kategori" class="py-24 bg-stone-50 border-t border-gray-100">
+{{-- <section id="kategori" class="py-24 bg-stone-50 border-t border-gray-100">
     <div class="max-w-7xl mx-auto px-6">
         <div class="text-center mb-16">
             <span class="text-xs font-bold text-[#521A1A] uppercase tracking-[0.3em] block mb-4">
@@ -92,6 +92,92 @@
             </a>
         </div>
     </div>
+</section> --}}
+
+<section id="tentang-budaya" class="py-24 bg-stone-50 border-t border-stone-200/60 relative overflow-hidden">
+    {{-- Dekorasi Latar Belakang Minimalis --}}
+    <div class="absolute top-0 right-0 w-96 h-96 bg-stone-100 rounded-full blur-3xl opacity-60 -z-10"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-stone-100 rounded-full blur-3xl opacity-60 -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+            
+            {{-- KOLOM KIRI: Visualisasi Gambar Budaya --}}
+            <div class="lg:col-span-5 relative">
+                {{-- Bingkai Gambar Utama --}}
+                <div class="relative aspect-[4/5] rounded-[40px] overflow-hidden shadow-2xl border border-stone-200/40 group">
+                    <img src="{{ asset('img/hero-img/sec-2.jpg') }}" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out" 
+                         alt="Kebudayaan Bali">
+                    {{-- Overlay Gradasi Halus --}}
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#521A1A]/30 via-transparent to-transparent"></div>
+                </div>
+
+                {{-- Aksen Tambahan Kecil (Efek Floating Card) --}}
+                <div class="absolute -bottom-6 -right-6 bg-white p-5 rounded-2xl shadow-xl border border-stone-100 hidden sm:flex items-center gap-4 max-w-xs animate-bounce-slow">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-amber-700">
+                        ✨
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-bold text-stone-900 uppercase tracking-wide">Tri Hita Karana</h4>
+                        <p class="text-[11px] text-stone-500 mt-0.5 leading-relaxed">Harmoni alam, manusia, dan spiritual.</p>
+                    </div>
+                </div>
+            </div>
+
+            {{-- KOLOM KANAN: Narasi & Deskripsi Budaya --}}
+            <div class="lg:col-span-7 space-y-8">
+                <div class="space-y-4">
+                    <span class="text-xs font-bold text-[#521A1A] uppercase tracking-[0.3em] block">
+                        Warisan Leluhur
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-stone-950 uppercase tracking-wide leading-tight">
+                        Nafas Peradaban <br><span class="text-[#521A1A]">Kebudayaan Bali</span>
+                    </h2>
+                    <div class="w-16 h-1 bg-[#521A1A] rounded-full mt-2"></div>
+                </div>
+
+                <div class="text-stone-700 text-sm md:text-base leading-relaxed space-y-6 font-medium text-justify">
+                    <p>
+                        Kebudayaan Bali merupakan untaian mahakarya yang lahir dari keselarasan hidup, spiritualitas mendalam, dan penghormatan tinggi terhadap alam semesta. Berakar kuat pada filosofi kuno adat istiadat setempat, setiap elemen kehidupan di pulau ini—mulai dari gemulainya gerak tari, magisnya alunan tabuh, hingga sakralnya manuskrip tradisi—merupakan bentuk persembahan yang tulus.
+                    </p>
+                    <p>
+                        Sistem adat dan ritus keagamaan yang terjaga selama berabad-abad bukan sekadar menjadi identitas, melainkan jiwa yang terus menghidupkan interaksi sosial masyarakat. Melalui pelestarian digital ini, lembaran sejarah, adat, kesenian, dan kearifan lokal Bali dirajut kembali agar tetap abadi dan memandu generasi mendatang.
+                    </p>
+                </div>
+
+                {{-- Highlight Point Indikator Keunikan --}}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                    <div class="flex items-start gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#521A1A]/10 flex items-center justify-center text-[#521A1A] mt-0.5 text-xs font-bold">✓</div>
+                        <p class="text-xs font-bold text-stone-800 uppercase tracking-wide">Tradisi & Ritus Sakral</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#521A1A]/10 flex items-center justify-center text-[#521A1A] mt-0.5 text-xs font-bold">✓</div>
+                        <p class="text-xs font-bold text-stone-800 uppercase tracking-wide">Seni Pertunjukan Autentik</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#521A1A]/10 flex items-center justify-center text-[#521A1A] mt-0.5 text-xs font-bold">✓</div>
+                        <p class="text-xs font-bold text-stone-800 uppercase tracking-wide">Arsip & Manuskrip Kuno</p>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <div class="w-5 h-5 rounded-full bg-[#521A1A]/10 flex items-center justify-center text-[#521A1A] mt-0.5 text-xs font-bold">✓</div>
+                        <p class="text-xs font-bold text-stone-800 uppercase tracking-wide">Sistem Sosial Adat Berkelanjutan</p>
+                    </div>
+                </div>
+
+                {{-- Tombol Aksi Menuju Penjelajahan --}}
+                <div class="pt-6">
+                    <a href="/kebudayaan" 
+                       class="inline-flex items-center gap-3 px-10 py-4 bg-[#521A1A] text-white font-bold rounded-full hover:bg-stone-950 transition-all duration-300 uppercase tracking-widest text-xs shadow-xl shadow-[#521A1A]/20 group">
+                        <span>Jelajahi Arsip Koleksi</span>
+                        <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
 </section>
 
 
@@ -107,7 +193,7 @@
             <div class="absolute inset-0 bg-[#521A1A] rounded-[32px] rotate-3 transition-transform duration-500 group-hover:rotate-6"></div>
             
             {{-- Main Culture Image --}}
-            <img src="{{ asset('img/budaya/ngaben.png') }}" 
+            <img src="{{ asset('img/hero-img/sec-3.jpg') }}" 
                  class="relative z-10 w-full aspect-[4/5] object-cover rounded-[32px] shadow-2xl transition-transform duration-500 group-hover:scale-[1.02]" 
                  alt="Pelestarian Budaya Ngaben Bali">
         </div>

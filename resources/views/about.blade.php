@@ -15,7 +15,7 @@
         <div class="relative">
             <div class="aspect-square bg-stone-100 rounded-2xl overflow-hidden shadow-2xl border-8 border-stone-50">
                 <div class="w-full h-full flex items-center justify-center text-gray-300 italic">
-                    [ Foto Kebudayaan Bali ]
+                  <img src="{{ asset('img/hero-img/sec-2.jpg') }}" class="w-full h-full object-cover group-hover:scale-105 transition duration-700 ease-out" alt="Kebudayaan Bali">
                 </div>
             </div>
         </div>

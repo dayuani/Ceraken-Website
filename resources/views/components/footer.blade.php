@@ -16,9 +16,9 @@
                 <h4 class="text-white font-bold text-lg mb-6 tracking-wide">Navigasi</h4>
                 <ul class="space-y-4 text-stone-300 text-sm">
                     <li><a href="/" class="hover:text-white hover:translate-x-1 transition-all block">Beranda</a></li>
-                    <li><a href="/tentang" class="hover:text-white hover:translate-x-1 transition-all block">Tentang Kami</a></li>
-                    <li><a href="#kategori" class="hover:text-white hover:translate-x-1 transition-all block">Kategori</a></li>
-                    <li><a href="/kontak" class="hover:text-white hover:translate-x-1 transition-all block">Pusat Bantuan</a></li>
+                     <li><a href="#kategori" class="hover:text-white hover:translate-x-1 transition-all block">Kebudayaan</a></li>
+                    <li><a href="/tentang" class="hover:text-white hover:translate-x-1 transition-all block">Tentang</a></li>
+                    <li><a href="/kontak" class="hover:text-white hover:translate-x-1 transition-all block">Kontak</a></li>
                 </ul>
             </div>
 
@@ -27,8 +27,8 @@
                 <ul class="space-y-4 text-stone-300 text-sm">
                     <li><a href="#" class="hover:text-white transition">Tari Tradisional</a></li>
                     <li><a href="#" class="hover:text-white transition">Lagu Daerah</a></li>
-                    <li><a href="#" class="hover:text-white transition">Hari Raya</a></li>
-                    <li><a href="#" class="hover:text-white transition">Situs Budaya</a></li>
+                    <li><a href="#" class="hover:text-white transition">Ritus</a></li>
+                    <li><a href="#" class="hover:text-white transition">Makanan</a></li>
                 </ul>
             </div>
 

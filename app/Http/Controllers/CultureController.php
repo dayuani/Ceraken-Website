@@ -44,14 +44,21 @@ class CultureController extends Controller
 
     public function index()
 {
+    // PERBAIKAN: Menambahkan ?gambarKategori pada SELECT dan klausa OPTIONAL di dalam WHERE
     $query = "
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX c: <http://www.semanticweb.org/dayua/ontologies/2026/1/>
         
-        SELECT DISTINCT ?kategori
+        SELECT DISTINCT ?kategori ?gambarKategori
         WHERE {
-            # Mencari semua class yang punya parent bernama 'kebudayaan' di ujung URI-nya
+            # 1. Mencari semua class yang punya parent bernama 'kebudayaan'
             ?kategori rdfs:subClassOf ?parent .
             FILTER (REGEX(STR(?parent), 'kebudayaan$', 'i')) 
+            
+            # 2. PERBAIKAN: Ambil properti gambar jika ada di Jena Fuseki
+            OPTIONAL { 
+                ?kategori c:gambarKategori ?gambarKategori . 
+            }
         }
     ";
 
@@ -116,19 +123,62 @@ public function adminIndex()
 // 2. Simpan Kategori Baru (Create)
 public function storeKategori(Request $request)
 {
-    $namaKategori = str_replace(' ', '_', $request->nama);
+    // 1. Validasi input nama dan file gambar
+    $request->validate([
+        'nama' => 'required|string|max:255',
+        'gambar' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048' // Batas maksimal 2MB
+    ]);
+
+    // 2. Bersihkan nama untuk kebutuhan URI ontologi (Spasi -> Underscore)
+    $namaKategori = str_replace(' ', '_', trim($request->nama));
+    $namaKategori = ucfirst($namaKategori); // Menjaga standarisasi kapital di awal nama kelas
+
+    $pathGambar = 'img/kategori/default.png'; // Fallback / cadangan jika upload gagal
+
+    // 3. Proses Upload File Gambar ke Direktori Public Lokal
+    if ($request->hasFile('gambar')) {
+        $file = $request->file('gambar');
+        
+        // Membuat nama file unik agar tidak saling menimpa
+        $namaFile = time() . '_kategori_' . strtolower($namaKategori) . '.' . $file->getClientOriginalExtension();
+        
+        // Pindahkan file ke folder: public/img/kategori/
+        $file->move(public_path('img/kategori'), $namaFile);
+        
+        // Path inilah yang akan dicatat ke Jena Fuseki
+        $pathGambar = 'img/kategori/' . $namaFile;
+    }
+
+    // 4. Susun Query SPARQL dengan menyisipkan properti gambarKategori
+    // Sesuai dengan namespace asli Anda di query lama
     $updateQuery = "
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
         PREFIX c: <http://www.semanticweb.org/dayua/ontologies/2026/1/>
-        INSERT DATA { c:$namaKategori rdfs:subClassOf c:kebudayaan . }
+        
+        INSERT DATA { 
+            c:{$namaKategori} rdfs:subClassOf c:kebudayaan . 
+            
+            # Triple tambahan untuk merekam path gambar kategori Anda
+            c:{$namaKategori} c:gambarKategori '{$pathGambar}' .
+        }
     ";
     
-    // Gunakan endpoint UPDATE Fuseki (biasanya /update)
-    $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT', 'http://localhost:3030/ceraken_db/update'));
-    $updateClient->update($updateQuery);
+    try {
+        // 5. Eksekusi query menggunakan client SPARQL Update Fuseki
+        $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT', 'http://localhost:3030/ceraken_db/update'));
+        $updateClient->update($updateQuery);
 
-    return redirect()->back()->with('success', 'Kategori berhasil ditambahkan!');
+        return redirect()->back()->with('success', 'Kategori baru dan gambar berhasil ditambahkan ke Jena Fuseki!');
+    } catch (\Exception $e) {
+        // ANTISIPASI: Jika transaksi ke Fuseki gagal, hapus gambar yang terlanjur ter-upload agar storage tidak penuh sampah
+        if (file_exists(public_path($pathGambar)) && $pathGambar !== 'img/kategori/default.png') {
+            unlink(public_path($pathGambar));
+        }
+
+        return redirect()->back()->with('error', 'Gagal menyimpan ke Fuseki: ' . $e->getMessage());
+    }
 }
+
 
 // 3. Hapus Kategori (Delete)
 public function destroyKategori($uri)
@@ -147,11 +197,13 @@ public function destroyKategori($uri)
 // 4. update Kategori
     public function updateKategori(Request $request, $uri)
 {
+    // 1. Tambahkan validasi gambar (nullable karena sifatnya opsional saat edit)
     $request->validate([
-        'nama' => 'required|string|max:255'
+        'nama' => 'required|string|max:255',
+        'gambar' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048' // Batas maksimal 2MB
     ]);
 
-    // 1. Decode URI lama dari parameter rute Laravel
+    // Decode URI lama dari parameter rute Laravel
     $oldUri = base64_decode($uri);
     
     // 2. Bersihkan input text dari form modal
@@ -168,38 +220,76 @@ public function destroyKategori($uri)
     // Pastikan format huruf pertama tetap kapital (CamelCase)
     $newName = ucfirst($newName);
 
-    // 3. Ekstrak Namespace dengan aman khusus untuk URI berbasis Slash (Tanpa Pagar)
+    // Ekstrak Namespace dengan aman khusus untuk URI berbasis Slash (Tanpa Pagar)
     if (strpos($oldUri, '#') !== false) {
         $namespace = substr($oldUri, 0, strpos($oldUri, '#') + 1);
     } else {
-        // Mengambil semua string dari depan sampai batas slash sebelum nama class terakhir
         $namespace = substr($oldUri, 0, strrpos($oldUri, '/') + 1);
     }
     
     $newUri = $namespace . $newName;
 
-    // Jika user tidak mengubah nama, batalkan pengiriman ke Fuseki
-    if ($oldUri === $newUri) {
-        return redirect()->back()->with('info', 'Tidak ada perubahan nama.');
+    // --- LOGIKA AMBIL & UPDATE GAMBAR ---
+    
+    // Ambil path gambar lama dari Fuseki terlebih dahulu
+    $selectClient = new \EasyRdf\Sparql\Client(env('FUSEKI_SELECT_ENDPOINT', 'http://localhost:3030/ceraken_db/query'));
+    $cekGambarQuery = "
+        PREFIX c: <http://www.semanticweb.org/dayua/ontologies/2026/1/>
+        SELECT ?gambar WHERE { <{$oldUri}> c:gambarKategori ?gambar . }
+    ";
+    
+    $resGambar = $selectClient->query($cekGambarQuery);
+    $pathGambarLama = null;
+    if ($resGambar->numRows() > 0) {
+        $pathGambarLama = (string)$resGambar[0]->gambar;
     }
 
-    // 4. Query SPARQL Fleksibel: Hapus semua triple yang subjek atau objeknya adalah URI lama,
-    // lalu masukkan kembali dengan identitas URI yang baru.
+    $pathGambarFinal = $pathGambarLama; // Default pakai gambar lama jika tidak ada upload baru
+    $fileBaruTerupload = false;
+
+    // Cek jika user mengunggah file gambar baru
+    if ($request->hasFile('gambar')) {
+        $file = $request->file('gambar');
+        $namaFileBaru = time() . '_kategori_' . strtolower($newName) . '.' . $file->getClientOriginalExtension();
+        
+        // Pindahkan file ke folder public/img/kategori/
+        $file->move(public_path('img/kategori'), $namaFileBaru);
+        $pathGambarFinal = 'img/kategori/' . $namaFileBaru;
+        $fileBaruTerupload = true;
+    }
+
+    // PERBAIKAN LOGIKA BATAL: Batalkan HANYA jika nama TIDAK berubah DAN tidak ada file baru yang diupload
+    if ($oldUri === $newUri && !$fileBaruTerupload) {
+        return redirect()->back()->with('info', 'Tidak ada perubahan nama maupun gambar.');
+    }
+
+    // 4. Query SPARQL Fleksibel: Menangani perubahan URI subjek/objek sekalian memperbarui triple c:gambarKategori
     $updateQuery = "
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        PREFIX c: <http://www.semanticweb.org/dayua/ontologies/2026/1/>
         
+        # 1. Hapus semua data lama yang berkaitan dengan URI lama, termasuk gambar lamanya
         DELETE { 
-            <$oldUri> ?p ?o . 
-            ?s ?p2 <$oldUri> .
+            <{$oldUri}> ?p ?o . 
+            ?s ?p2 <{$oldUri}> .
+            <{$oldUri}> c:gambarKategori ?g .
         }
+        # 2. Masukkan struktur data dengan URI baru
         INSERT { 
-            <$newUri> ?p ?o .
-            ?s ?p2 <$newUri> .
+            <{$newUri}> ?p ?o .
+            ?s ?p2 <{$newUri}> .
         }
         WHERE {
-            { <$oldUri> ?p ?o . }
+            { <{$oldUri}> ?p ?o . FILTER(?p != c:gambarKategori) }
             UNION
-            { ?s ?p2 <$oldUri> . }
+            { ?s ?p2 <{$oldUri}> . }
+            UNION
+            { OPTIONAL { <{$oldUri}> c:gambarKategori ?g . } }
+        };
+
+        # 3. Masukkan triple gambarKategori yang paling baru ke subjek yang baru/tetap
+        INSERT DATA {
+            <{$newUri}> c:gambarKategori '{$pathGambarFinal}' .
         }
     ";
 
@@ -207,8 +297,17 @@ public function destroyKategori($uri)
         $updateClient = new \EasyRdf\Sparql\Client(env('FUSEKI_UPDATE_ENDPOINT', 'http://localhost:3030/ceraken_db/update'));
         $updateClient->update($updateQuery);
         
-        return redirect()->back()->with('success', 'Kategori berhasil diperbarui di ontologi!');
+        // Jika transaksi ke Fuseki sukses dan ada gambar baru, hapus file fisik gambar lama dari penyimpanan lokal
+        if ($fileBaruTerupload && $pathGambarLama && $pathGambarLama !== 'img/kategori/default.png' && file_exists(public_path($pathGambarLama))) {
+            unlink(public_path($pathGambarLama));
+        }
+        
+        return redirect()->back()->with('success', 'Kategori dan Cover Gambar berhasil diperbarui!');
     } catch (\Exception $e) {
+        // ANTISIPASI: Jika transaksi ke Fuseki gagal, hapus gambar baru yang tadi terlanjur di-upload agar storage bersih
+        if ($fileBaruTerupload && file_exists(public_path($pathGambarFinal))) {
+            unlink(public_path($pathGambarFinal));
+        }
         return redirect()->back()->with('error', 'Gagal memperbarui: ' . $e->getMessage());
     }
 }

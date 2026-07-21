@@ -44,7 +44,7 @@ class CultureController extends Controller
 
     public function index()
 {
-    // PERBAIKAN: Menambahkan ?gambarKategori pada SELECT dan klausa OPTIONAL di dalam WHERE
+    
     $query = "
         PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
         PREFIX c: <http://www.semanticweb.org/dayua/ontologies/2026/1/>
@@ -461,6 +461,8 @@ public function showDetail($id) {
         'nama' => $id,
         'detail' => (!empty($results) && isset($results[0])) ? $results[0] : null
     ]);
+    
+    
 }
 
 

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Storage;
 
 class BudayaDetailController 
 {
+        
     // 1. READ: Menampilkan Halaman Detail Kebudayaan
     public function show($id)
     {
@@ -48,13 +49,14 @@ class BudayaDetailController
     {
         $request->validate([
             'deskripsi' => 'nullable|string',
+             'jenis_kebudayaan' => 'nullable|string|in:Berwujud,Tidak Berwujud',
             'fotos.*' => 'image|mimes:jpeg,png,jpg,webp|max:2048' // Batas ukuran 2MB per gambar
         ]);
 
         // Simpan deskripsi baru ke database
         $detail = BudayaDetail::updateOrCreate(
             ['individu_id' => $id],
-            ['deskripsi' => $request->deskripsi]
+            ['deskripsi' => $request->deskripsi,  'jenis_kebudayaan' => $request->jenis_kebudayaan]
         );
 
         // Jika user memilih file gambar untuk diunggah

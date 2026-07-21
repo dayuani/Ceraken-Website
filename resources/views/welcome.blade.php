@@ -230,14 +230,7 @@
             </ul>
 
             {{-- Link Action --}}
-            <div class="pt-4">
-                <a href="/tentang" class="inline-flex items-center text-xs font-bold text-[#521A1A] uppercase tracking-widest group">
-                    <span class="relative pb-1 after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[2px] after:bg-[#521A1A] group-hover:after:w-full after:transition-all after:duration-300">
-                        Pelajari Misi Kami Selengkapnya
-                    </span>
-                    <span class="ml-2 transform group-hover:translate-x-2 transition-transform duration-300">→</span>
-                </a>
-            </div>
+            
         </div>
         
     </div>

@@ -13,16 +13,16 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             @forelse($categories as $row)
                 @php
-                    // Logika pembersihan nama URI ontologi
+                  
                     $uri = $row->kategori;
                     $rawName = (strpos($uri, '#') !== false) ? substr($uri, strpos($uri, '#') + 1) : basename($uri);
                     $displayName = ucwords(str_replace('_', ' ', $rawName));
                     
-                    // PERBAIKAN: Sesuaikan dengan nama properti dari Fuseki (gambarKategori) dan kunci ke folder img/kategori/
-                    $gambarKategori = 'img/kategori/default.png'; // Fallback awal
+                   
+                    $gambarKategori = 'img/kategori/default.png'; 
                     
                     if (isset($row->gambarKategori) && !empty($row->gambarKategori)) {
-                        // Mengambil hanya nama file (misal: "178221717...png") untuk menghindari duplikasi path folder
+                        
                         $namaFileSaja = basename((string)$row->gambarKategori);
                         $gambarKategori = 'img/kategori/' . $namaFileSaja;
                     }

@@ -35,9 +35,9 @@
                         <h3 class="font-semibold text-lg text-gray-800 group-hover:text-[#521A1A] transition-colors">
                             {{ str_replace('_', ' ', $displayName) }}
                         </h3>
-                        <p class="text-xs text-gray-400 font-mono mt-1 break-all">
+                        {{-- <p class="text-xs text-gray-400 font-mono mt-1 break-all">
                             {{ $rawString }}
-                        </p>
+                        </p> --}}
                     </div>
 
                     @if(!empty($idValue))

@@ -14,8 +14,6 @@ def bad_character_heuristic(pattern):
 def boyer_moore_search(text, pattern):
     if not text or not pattern:
         return False
-        
-    # Normalisasi spasi dan huruf kecil
     text = " ".join(text.lower().strip().split())
     pattern = " ".join(pattern.lower().strip().split())
     
@@ -25,24 +23,18 @@ def boyer_moore_search(text, pattern):
     bad_char = bad_character_heuristic(pattern)
     s = 0
     match_found = False
-    
-    # Lakukan pencarian indeks substring menggunakan Boyer-Moore
     while s <= (n - m):
         j = m - 1
         while j >= 0 and pattern[j] == text[s + j]:
             j -= 1
         if j < 0:
-            # Substring ditemukan di indeks 's'. Sekarang, validasi batasan kata (Word Boundary)!
-            
-            # Cek karakter sebelum substring (harus spasi atau awal string)
+           
             start_ok = (s == 0 or text[s - 1] == ' ')
-            # Cek karakter setelah substring (harus spasi atau akhir string)
+           
             end_ok = ((s + m) == n or text[s + m] == ' ')
             
             if start_ok and end_ok:
-                return True # Benar-benar kata utuh yang berdiri sendiri
-                
-            # Jika hanya potongan kata (ex: "aji" di dalam "kerajinan"), geser terus pencariannya
+                return True 
             s += 1 
         else:
             s += max(1, j - bad_char.get(text[s + j], -1))
@@ -100,7 +92,7 @@ def api_search():
             })
             parsed_uris.add(uri)
             
-        # Filter dengan validasi Boyer-Moore Kata Utuh
+       
         if query:
             filtered = [i for i in all_individu if boyer_moore_search(i['nama'], query) or boyer_moore_search(i['kategori'], query)]
         else:

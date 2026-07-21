@@ -6,13 +6,13 @@
         
         <div class="flex justify-between items-center mb-8">
             {{-- Tombol Kembali --}}
-            <a href="javascript:history.back()" class="text-[#521A1A] font-bold inline-block hover:-translate-x-1 transition-transform">
-                ← Kembali
-            </a>
+            <div class="mb-8">
+    <a href="{{ url('/admin/dashboard') }}" class="text-[#521A1A] font-bold inline-flex items-center hover:-translate-x-1 transition-transform">
+        <span class="mr-2">←</span>  Kembali
+    </a>
+</div>
             
-            {{-- Tombol Edit: Hanya muncul jika pengguna sudah login (Admin) --}}
-            
-               
+            {{-- Tombol Edit: Hanya muncul jika pengguna sudah login (Admin) --}}  
            
         </div>
 
@@ -36,7 +36,9 @@
                             <img src="{{ asset('storage/' . $gallery->foto_path) }}" alt="{{ $nama }}" class="w-full h-full object-cover hover:scale-105 transition-all duration-300">
                         </div>
                     @endforeach
+                    
                 </div>
+                
             @else
                 {{-- Tampilan jika foto belum diunggah --}}
                 <div class="w-full h-80 bg-gray-200 rounded-3xl overflow-hidden flex items-center justify-center text-gray-400 italic">
@@ -46,11 +48,9 @@
         </div>
 
         {{-- BAGIAN DESKRIPSI --}}
-        <div class="prose max-w-none text-gray-700 leading-relaxed text-lg">
-            <p>
-                {{-- Menampilkan deskripsi dari database lokal jika ada, jika tidak ada tampilkan teks default --}}
-                {!! !empty($detail->deskripsi) ? nl2br(e($detail->deskripsi)) : 'Deskripsi mengenai ' . $nama . ' belum tersedia.' !!}
-            </p>
+        <div class="prose max-w-none text-gray-700 leading-relaxed text-lg text-justify">
+            {{-- Perubahan di sini: Hapus tag <p> pembungkus luar, serta hapus fungsi e() dan nl2br() --}}
+            {!! !empty($detail->deskripsi) ? $detail->deskripsi : 'Deskripsi mengenai ' . $nama . ' belum tersedia.' !!}
         </div>
 
     </div>

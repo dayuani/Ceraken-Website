@@ -1,0 +1,49 @@
+
+
+# services:
+#   # 1. Container Aplikasi (Laravel, Nginx & PHP terintegrasi)
+#   app:
+#     image: php:8.2-apache  # Menggunakan PHP 8.2 dengan Apache bawaan
+#     ports:
+#       - "8000:80"          # Mengubah port internal container ke 80
+#     volumes:
+#       - .:/var/www/html    # Menyesuaikan root folder di dalam container PHP resmi
+#     depends_on:
+#       - db
+#       - fuseki
+#     networks:
+#       - ceraken-network
+#   # 2. Container MySQL Database (Untuk phpMyAdmin / MySQL lokal)
+#   db:
+#     image: mysql:8.0
+#     ports:
+#       - "3306:3306"
+#     environment:
+#       MYSQL_ALLOW_EMPTY_PASSWORD: "yes" # Mengizinkan root tanpa password
+#       MYSQL_DATABASE: db_ceraken        # Menyesuaikan nama database Anda
+#     volumes:
+#       - mysql-data:/var/lib/mysql
+#     networks:
+#       - ceraken-network
+
+#   # 3. Container Apache Jena Fuseki (Untuk Ontologi Semantic Web)
+#   # 3. Container Apache Jena Fuseki (Untuk Ontologi Semantic Web)
+#   # 3. Container Apache Jena Fuseki (Untuk Ontologi Semantic Web)
+#   fuseki:
+#     image: stain/jena-fuseki
+#     ports:
+#       - "3030:3030"
+#     volumes:
+#       - fuseki-data:/fuseki
+#       - .:/app/ontology 
+#     command: ["/bin/sh", "-c", "if [ -f /fuseki/shiro.ini ]; then sed -i 's/\\/\\*\\s*=\\s*localhost/# \\/\\* = localhost/g' /fuseki/shiro.ini && sed -i 's/\\/\\*\\s*=\\s*anon/\\/\\* = anon/g' /fuseki/shiro.ini; fi; /jena-fuseki/fuseki-server"]
+#     networks:
+#       - ceraken-network
+
+# volumes:
+#   mysql-data:
+#   fuseki-data:
+
+# networks:
+#   ceraken-network:
+#     driver: bridge
